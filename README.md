@@ -21,8 +21,9 @@ The solution leverages **data preprocessing, feature engineering, target encodin
 
 ## 📂 Project Structure
 ├── LTF Challenge data with dictionary.xlsx # Input dataset (Train + Test sheets)
+
 ├── farmer_income_prediction.py # Main training & inference script
-├── submission.csv # Model predictions (generated)
+
 └── README.md # Project documentation
 
 ## ⚙️ Requirements
@@ -39,7 +40,7 @@ TestData → contains features for inference.
 
 ID column: FarmerID.
 
-🛠️ Pipeline Overview
+## 🛠️ Pipeline Overview
 Load Train + Test data from Excel.
 
 Concatenate to apply uniform preprocessing.
@@ -56,7 +57,7 @@ Evaluate with Mean Absolute Percentage Error (MAPE).
 
 Predict on test set and save submission.csv.
 
-📈 Training
+## 📈 Training
 Run the script:
 
 python farmer_income_prediction.py
@@ -68,7 +69,7 @@ Trains XGBoost with early stopping (patience = 100).
 
 Prints validation MAPE score.
 
-📤 Output
+## 📤 Output
 Validation performance:
 
 MAPE ≈ 9.52% on held-out validation set.
@@ -77,14 +78,15 @@ FarmerID,PredictedIncome
 10001,15432.78
 10002,18293.41
 ...
-📌 Notes
+
+## 📌 Notes
 GPU support enabled via tree_method="hist" and device="cuda".
 
 Log transformation is applied to target for stability.
 
 Feature importance can be displayed for explainability.
 
-🏆 Results
+## 🏆 Results
 25% improvement over baseline model.
 
 Scalable to 10k+ unseen records.
